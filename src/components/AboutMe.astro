@@ -1,5 +1,5 @@
 ---
-const heading = "About me";
+const heading = "About Me";
 
 const paragraphs = [
   "I got curious about how the websites and apps I use every day actually work, and that curiosity turned into learning to code. I enjoy taking ideas and writing clean code to turn them into functioning applications.",
@@ -23,7 +23,7 @@ const quickFacts = [
     value: "Web Frameworks" 
   },
   {
-    icon: '<rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"', 
+    icon: '<rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>', 
     label: "Currently Playing", 
     value: "Geometry Dash / MLBB" 
   }
@@ -69,144 +69,23 @@ const quickFacts = [
 </section>
 
 <style>
-  .about-me {
-    padding: clamp(40px, 8vw, 120px) clamp(24px, 10vw, 180px);
-    background-color: #080c16;
-    box-sizing: border-box;
-    width: 100%;
+  .about-me { padding: 88px 24px; background: var(--paper); }
+  .about-me-wrapper { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 48px; max-width: 1072px; margin: auto; }
+  .title-container { border-top: 6px solid var(--line); padding-top: 16px; }
+  h2 { position: sticky; top: 100px; margin: 0; font: 800 2.5rem/1.1 var(--display); color: var(--green); }
+  .about-body p { max-width: 62ch; margin: 0 0 20px; font-size: 1.2rem; }
+  .quick-facts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); column-gap: 32px; margin-top: 32px; }
+  .fact-card { display: flex; align-items: center; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .fact-icon { display: block; width: 26px; height: 26px; color: var(--green); }
+  .fact-info { display: flex; flex-direction: column; }
+  .fact-label { color: var(--muted); font-size: .9rem; }
+  .fact-value { font-weight: 600; }
+  @media (max-width: 875px) {
+    .about-me { padding: 56px 20px; }
+    .about-me-wrapper { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    h2 { position: static; }
   }
-
-  .about-me-wrapper {
-    max-width: 900px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
-    width: 100%;
-  }
-
-  .title-container {
-    width: 100%;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    padding-bottom: 16px;
-  }
-
-  h2 {
-    font-size: clamp(1.6rem, 4vw, 2.25rem);
-    font-weight: 800;
-    color: #f8fafc;
-    margin: 0;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    position: relative;
-    display: inline-block;
-  }
-
-  h2::after {
-    content: "";
-    position: absolute;
-    bottom: -17px;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: linear-gradient(to right, #3b82f6, #10b981, transparent);
-    border-radius: 2px;
-  }
-
-  .right-col {
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-  }
-
-  .about-body {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    max-width: 75ch;
-  }
-
-  .about-body p {
-    font-size: 1.05rem;
-    line-height: 1.8;
-    color: #cbd5e1;
-    margin: 0;
-  }
-  
-  .quick-facts-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 16px;
-  }
-
-  .fact-card {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    background: linear-gradient(135deg, #0f172a 0%, #0d131f 100%);
-    border: 1px solid #1e293b;
-    padding: 16px;
-    border-radius: 12px;
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  
-  .fact-icon-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    background-color: rgba(59, 130, 246, 0.05);
-    border-radius: 10px;
-    border: 1px solid rgba(59, 130, 246, 0.1);
-    color: #3b82f6;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-  }
-
-  .fact-icon {
-    width: 22px;
-    height: 22px;
-  }
-  
-  .fact-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(255, 255, 255, 0.3);
-    box-shadow: 0 12px 24px -4px rgba(59, 130, 246, 0.15);
-  }
-
-  .fact-card:hover .fact-icon-wrapper {
-    background-color: #3b82f6;
-    color: #080c16;
-    transform: scale(1.05);
-  }
-
-  .fact-info {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .fact-label {
-    font-size: 0.725rem;
-    color: #64748b;
-    text-transform: uppercase;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-  }
-
-  .fact-value {
-    font-size: 0.9rem;
-    color: #f1f5f9;
-    font-weight: 500;
-    margin-top: 2px;
-  }
-
-  @media (max-width: 600px) {
-    .about-me {
-      padding: 40px 16px;
-    }
-
-    .about-me-wrapper {
-      gap: 36px;
-    }
-  }
+  h2::before { content: "# "; color: var(--muted); }
+  .fact-label { font-family: var(--display); color: #79c0ff; }
+  .fact-label::after { content: ":"; }
 </style>

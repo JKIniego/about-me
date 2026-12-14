@@ -48,230 +48,27 @@ const entries = [
 </section>
 
 <style>
-  .education {
-    padding: clamp(40px, 8vw, 120px) clamp(24px, 10vw, 180px);
-    background: #0b0f19;
-    box-sizing: border-box;
-    width: 100%;
+  .education { padding: 88px 24px; background: var(--bar); }
+  .education-wrapper { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 48px; max-width: 1072px; margin: auto; }
+  .title-container { border-top: 6px solid var(--line); padding-top: 16px; }
+  h2 { position: sticky; top: 100px; margin: 0; font: 800 2.5rem/1.1 var(--display); color: var(--green); }
+  .timeline { border-left: 3px solid var(--green); }
+  .entry { position: relative; padding: 0 0 40px 32px; }
+  .entry:last-child { padding-bottom: 0; }
+  .entry-marker { position: absolute; left: -10px; top: 6px; }
+  .dot { display: block; width: 17px; height: 17px; border-radius: 50%; background: var(--panel); border: 4px solid var(--green); }
+  .entry:first-child .dot { background: var(--gold); }
+  .dot svg { display: none; }
+  .entry-period { color: var(--muted); }
+  h3 { margin: 4px 0; font: 700 1.6rem/1.2 var(--display); }
+  .institution { margin: 0; }
+  @media (max-width: 875px) {
+    .education { padding: 56px 20px; }
+    .education-wrapper { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    h2 { position: static; }
   }
-
-  .education-wrapper {
-    max-width: 900px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
-    width: 100%;
-  }
-
-  .title-container {
-    width: 100%;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    padding-bottom: 16px;
-  }
-
-  h2 {
-    font-size: clamp(1.6rem, 4vw, 2.25rem);
-    font-weight: 800;
-    color: #f8fafc;
-    margin: 0;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    position: relative;
-    display: inline-block;
-  }
-
-  h2::after {
-    content: "";
-    position: absolute;
-    bottom: -17px;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: linear-gradient(to right, #3b82f6, #10b981, transparent);
-    border-radius: 2px;
-  }
-
-  .timeline {
-    position: relative;
-    width: 100%;
-  }
-
-  .timeline::before {
-    content: "";
-    position: absolute;
-    top: 8px;
-    bottom: 8px;
-    left: 9px;
-    width: 2px;
-    background: linear-gradient(to bottom, #10b981, #3b82f6 40%, #1e293b 95%);
-  }
-
-  .entry {
-    position: relative;
-    display: flex;
-    gap: 28px;
-    padding-bottom: 40px;
-  }
-
-  .entry:last-child {
-    padding-bottom: 0;
-  }
-
-  .entry-marker {
-    position: relative;
-    flex: 0 0 20px;
-    display: flex;
-    justify-content: center;
-  }
-
-  .dot {
-    position: absolute;
-    top: 18px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: #0b0f19;
-    border: 2px solid #1e293b;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #3b82f6;
-    z-index: 1;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .dot svg {
-    opacity: 0;
-    transform: scale(0.3);
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .entry:hover .dot {
-    background: #3b82f6;
-    border-color: #3b82f6;
-    color: #f8fafc;
-    box-shadow: 0 0 0 4px #0b0f19, 0 0 16px rgba(59, 130, 246, 0.5);
-    transform: scale(1.15);
-  }
-
-  .entry:hover .dot svg {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  .entry-content {
-    flex: 1;
-    min-width: 0;
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.6) 0%, rgba(13, 19, 31, 0.6) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.03);
-    padding: 24px 28px;
-    border-radius: 12px;
-    backdrop-filter: blur(8px);
-    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
-                border-color 0.25s ease, 
-                box-shadow 0.25s ease;
-  }
-
-  .entry:hover .entry-content {
-    transform: translateX(4px);
-    border-color: rgba(59, 130, 246, 0.3);
-    box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.2);
-  }
-
-  .entry-period {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #3b82f6;
-    background: rgba(59, 130, 246, 0.08);
-    padding: 4px 10px;
-    border-radius: 20px;
-    border: 1px solid rgba(59, 130, 246, 0.1);
-    letter-spacing: 0.05em;
-    margin-bottom: 12px;
-    transition: all 0.25s ease;
-  }
-
-  .entry:hover .entry-period {
-    background: #3b82f6;
-    border-color: #3b82f6;
-    color: #f8fafc;
-  }
-
-  .entry-content h3 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #f8fafc;
-    margin: 0 0 6px;
-    letter-spacing: -0.01em;
-  }
-
-  .institution {
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: #94a3b8;
-    margin: 0;
-    transition: color 0.25s ease;
-  }
-
-  .entry:hover .institution {
-    color: #cbd5e1;
-  }
-  
-  .entry:first-child .dot {
-    border-color: #10b981;
-    color: #10b981;
-  }
-
-  .entry:first-child:hover .dot {
-    background: #10b981;
-    border-color: #10b981;
-    box-shadow: 0 0 0 4px #0b0f19, 0 0 16px rgba(16, 185, 129, 0.5);
-  }
-
-  .entry:first-child .entry-period {
-    color: #10b981;
-    background: rgba(16, 185, 129, 0.08);
-    border-color: rgba(16, 185, 129, 0.1);
-  }
-
-  .entry:first-child:hover .entry-period {
-    background: #10b981;
-    border-color: #10b981;
-    color: #f8fafc;
-  }
-
-  .entry:first-child:hover .entry-content {
-    border-color: rgba(16, 185, 129, 0.3);
-    box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.15);
-  }
-
-  @media (max-width: 600px) {
-    .education {
-      padding: 40px 16px;
-    }
-
-    .education-wrapper {
-      gap: 36px;
-    }
-
-    .entry {
-      gap: 16px;
-    }
-
-    .entry-content {
-      padding: 18px 20px;
-    }
-
-    .timeline::before {
-      left: 7px;
-    }
-    
-    .dot {
-      width: 12px;
-      height: 12px;
-      left: 2px;
-    }
-  }
+  h2::before { content: "# "; color: var(--muted); }
+  .entry-period { font: .85rem var(--display); color: #e3b341; }
+  .entry-period::before { content: "commit "; }
+  .dot { background: var(--paper); }
 </style>
