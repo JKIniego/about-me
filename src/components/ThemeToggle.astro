@@ -1,0 +1,72 @@
+---
+const options = [
+  { value: "light", label: "Light theme", icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' },
+  { value: "dark", label: "Dark theme", icon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>' },
+  { value: "system", label: "Match device theme", icon: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>' },
+];
+---
+
+<div class="theme-picker" role="group" aria-label="Color theme">
+  {options.map((o) => (
+    <button type="button" data-choice={o.value} aria-label={o.label} title={o.label} aria-pressed="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={o.icon} />
+    </button>
+  ))}
+</div>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-choice]");
+  const media = matchMedia("(prefers-color-scheme: light)");
+  let choice = "system";
+  try { choice = localStorage.getItem("theme") || "system"; } catch {}
+
+  function apply() {
+    const theme = choice === "system" ? (media.matches ? "light" : "dark") : choice;
+    document.documentElement.dataset.theme = theme;
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.choice === choice)));
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      choice = button.dataset.choice!;
+      try { localStorage.setItem("theme", choice); } catch {}
+      apply();
+    });
+  });
+  media.addEventListener("change", apply);
+  apply();
+</script>
+
+<style is:global>
+  :root { color-scheme: dark; --blue: #79c0ff; --purple: #d2a8ff; --dot: #21262d; }
+  :root:root[data-theme="light"] {
+    color-scheme: light;
+    --paper: #ffffff; --bar: #f6f8fa; --panel: #ffffff; --ink: #1f2328; --muted: #59636e;
+    --green: #1a7f37; --gold: #9a6700; --line: #d1d9e0; --blue: #0969da; --purple: #8250df; --dot: #d8dee4;
+  }
+
+  /* replaces the colors that were hard-coded in the components */
+  :root:root[data-theme] :is(.navbar, .footer) { color: var(--ink); }
+  :root:root[data-theme] .menu-btn span { background: var(--ink); }
+  :root:root[data-theme] .social-link { border-color: var(--ink); color: var(--ink); }
+  :root:root[data-theme] .social-link:hover { background: var(--ink); color: var(--paper); }
+  :root:root[data-theme] .hero { background-image: radial-gradient(var(--dot) 1px, transparent 1px); }
+  :root:root[data-theme] :is(.fact-label, .project-card h3) { color: var(--blue); }
+  :root:root[data-theme] .entry-period { color: var(--gold); }
+  :root:root[data-theme] .group-label { color: var(--purple); }
+  :root:root[data-theme="light"] :is(.cta, .button-container a) { color: #fff; }
+  :root:root[data-theme="light"] :is(.cta, .button-container a):hover { background: var(--gold); }
+
+  .theme-picker { display: flex; gap: 2px; margin-left: 24px; padding: 3px; border: 1px solid var(--line); border-radius: 99px; }
+  .theme-picker button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+  .theme-picker button:hover { color: var(--ink); }
+  .theme-picker button[aria-pressed="true"] { background: var(--green); color: var(--paper); }
+  .navbar .nav-links { margin-left: auto; }
+  @media (max-width: 875px) {
+    .theme-picker { margin: 0 8px 0 auto; }
+  }
+  @media (max-width: 420px) {
+    .navbar .nav-container { padding: 0 14px; }
+    .navbar .logo { font-size: .9rem; }
+  }
+</style>

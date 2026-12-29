@@ -1,0 +1,14 @@
+<style is:global>
+  .hero { position: relative; isolation: isolate; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    width: 760px; aspect-ratio: 1; top: 50%; transform: translateY(-50%);
+    right: calc(max(24px, (100% - 1072px) / 2) - 200px);
+    background: var(--green); opacity: .20;
+    -webkit-mask: url("../assets/earth.svg") center / contain no-repeat;
+    mask: url("../assets/earth.svg") center / contain no-repeat;
+  }
+  @media (max-width: 720px) {
+    .hero::before { width: 520px; top: -60px; right: -220px; transform: none; opacity: .15; }
+  }
+</style>
